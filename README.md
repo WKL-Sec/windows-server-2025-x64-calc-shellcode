@@ -4,6 +4,8 @@
 
 > Built by White Knight Labs for the WKL training courses.
 >
+> Training: https://training.whiteknightlabs.com/
+>
 > Author: **Stigs**
 
 # Why Your Shellcode Crashes After `WinExec` Returns (and How to Fix It)
@@ -258,6 +260,3 @@ Because `ExitProcess` kills everything. If you're injecting into a remote proces
 
 You could. The original shellcode already walks the PEB to find `WinExec`, so you could duplicate that logic for `ExitThread`. But that adds ~50 bytes of position-independent code for something the loader can solve in 3 lines. The runtime patch approach keeps the shellcode small and the complexity in the loader where it belongs.
 
----
-
-*This came up while building lab solutions for a malware development course. Every shellcode lab worked perfectly in isolation but crashed the loader process the instant the payload returned. Four labs, same root cause, same 15-byte fix.*
